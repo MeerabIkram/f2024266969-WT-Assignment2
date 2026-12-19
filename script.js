@@ -1,7 +1,6 @@
 
 const form = document.getElementById("admissionForm");
 
-// Function to show error messages
 function showError(errorId, message, inputId) {
     document.getElementById(errorId).textContent = message;
 
