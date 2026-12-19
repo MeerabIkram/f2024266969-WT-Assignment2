@@ -1,5 +1,4 @@
 
-/* Body styling */
 body {
     font-family: Arial, sans-serif;
     background-color: #f0f4f8;
@@ -8,7 +7,6 @@ body {
     color: #333;
 }
 
-/* Main container */
 .container {
     width: 80%;
     margin: auto;
@@ -18,7 +16,6 @@ body {
     box-shadow: 0 4px 10px gray;
 }
 
-/* Headings */
 h1 {
     font-size: 18px;
     color: #34495e;
@@ -38,19 +35,16 @@ p {
     margin-bottom: 25px;
 }
 
-/* Form fields */
 .form-group {
     margin-bottom: 20px;
 }
 
-/* Labels */
 .form-group > label {
     display: block;
     font-weight: bold;
     margin-bottom: 8px;
 }
 
-/* Input fields */
 input[type="text"],
 input[type="email"],
 input[type="tel"],
@@ -66,13 +60,11 @@ textarea {
     font-size: 15px;
 }
 
-/* Radio buttons and checkboxes */
 input[type="radio"],
 input[type="checkbox"] {
     margin: 8px;
 }
 
-/* Error messages */
 .error {
     color: red;
     font-size: 13px;
@@ -80,13 +72,11 @@ input[type="checkbox"] {
     margin-top: 5px;
 }
 
-/* Invalid fields */
 .invalid {
     border: 1px solid red;
     background-color: #fff5f5;
 }
 
-/* Buttons */
 .buttons {
     display: flex;
     gap: 15px;
@@ -104,17 +94,14 @@ button {
     cursor: pointer;
 }
 
-/* Reset button */
 button[type="reset"] {
     background-color: gray;
 }
 
-/* Button hover */
 button:hover {
     opacity: 0.8;
 }
 
-/* JSON response */
 #responseMessage {
     margin-top: 20px;
     font-weight: bold;
