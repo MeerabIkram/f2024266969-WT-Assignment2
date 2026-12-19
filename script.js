@@ -1,5 +1,4 @@
 
-// Get the form
 const form = document.getElementById("admissionForm");
 
 // Function to show error messages
@@ -11,7 +10,6 @@ function showError(errorId, message, inputId) {
     }
 }
 
-// Function to clear errors
 function clearErrors() {
 
     let errors = document.getElementsByClassName("error");
@@ -28,14 +26,12 @@ function clearErrors() {
 }
 
 
-// Main validation function
 function validateForm() {
 
     clearErrors();
 
     let valid = true;
 
-    // Get values from input fields
     let fullName = document.getElementById("fullName").value.trim();
     let rollNumber = document.getElementById("rollNumber").value.trim();
     let email = document.getElementById("email").value.trim();
@@ -46,7 +42,6 @@ function validateForm() {
     let password = document.getElementById("password").value;
     let confirmPassword = document.getElementById("confirmPassword").value;
 
-    // 1. Full Name
     if (fullName == "") {
         showError("fullNameError", "Full name is required.", "fullName");
         valid = false;
@@ -56,7 +51,6 @@ function validateForm() {
         valid = false;
     }
 
-    // 2. Roll Number
     if (rollNumber == "") {
         showError("rollNumberError", "Roll number is required.", "rollNumber");
         valid = false;
@@ -66,7 +60,6 @@ function validateForm() {
         valid = false;
     }
 
-    // 3. Email
     if (email == "") {
         showError("emailError", "Email is required.", "email");
         valid = false;
@@ -76,7 +69,6 @@ function validateForm() {
         valid = false;
     }
 
-    // 4. Mobile Number
     if (mobile == "") {
         showError("mobileError", "Mobile number is required.", "mobile");
         valid = false;
@@ -86,7 +78,6 @@ function validateForm() {
         valid = false;
     }
 
-    // 5. Date of Birth
     if (dob == "") {
         showError("dobError", "Date of birth is required.", "dob");
         valid = false;
@@ -109,13 +100,11 @@ function validateForm() {
         }
     }
 
-    // 6. Course
     if (course == "") {
         showError("courseError", "Please select a course.", "course");
         valid = false;
     }
 
-    // 7. Gender
     let gender = document.querySelector('input[name="gender"]:checked');
 
     if (gender == null) {
@@ -123,7 +112,6 @@ function validateForm() {
         valid = false;
     }
 
-    // 8. Interests
     let selectedInterests = document.querySelectorAll('input[name="interests"]:checked');
 
     if (selectedInterests.length == 0) {
@@ -131,7 +119,6 @@ function validateForm() {
         valid = false;
     }
 
-    // 9. Address
     if (address == "") {
         showError("addressError", "Address is required.", "address");
         valid = false;
@@ -141,19 +128,16 @@ function validateForm() {
         valid = false;
     }
 
-    // 10. Password
     if (password.length < 8) {
         showError("passwordError", "Password must contain at least 8 characters.", "password");
         valid = false;
     }
 
-    // 11. Confirm Password
     if (confirmPassword != password) {
         showError("confirmPasswordError", "Passwords do not match.", "confirmPassword");
         valid = false;
     }
 
-    // 12. Terms and Conditions
     let terms = document.getElementById("terms").checked;
 
     if (terms == false) {
@@ -165,7 +149,6 @@ function validateForm() {
 }
 
 
-// Form submission
 form.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -179,7 +162,6 @@ form.addEventListener("submit", function(event) {
 });
 
 
-// Reset form errors
 form.addEventListener("reset", function() {
 
     setTimeout(function() {
@@ -190,20 +172,16 @@ form.addEventListener("reset", function() {
     }, 0);
 
 });
-// Function to submit data to the server
 async function submitData() {
 
     let submitButton = form.querySelector('button[type="submit"]');
 
-    // Disable button while submitting
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
 
-    // Clear previous response
     document.getElementById("responseMessage").textContent = "";
     document.getElementById("jsonResponse").textContent = "";
 
-    // Collect form data
     let gender = document.querySelector('input[name="gender"]:checked').value;
 
     let interests = document.querySelectorAll('input[name="interests"]:checked');
@@ -214,7 +192,6 @@ async function submitData() {
         selectedInterests.push(interests[i].value);
     }
 
-    // Create JavaScript object
     let formData = {
         fullName: document.getElementById("fullName").value,
         rollNumber: document.getElementById("rollNumber").value,
@@ -231,7 +208,6 @@ async function submitData() {
 
     try {
 
-        // Send POST request
         let response = await fetch("https://jsonplaceholder.typicode.com/posts", {
 
             method: "POST",
@@ -244,31 +220,26 @@ async function submitData() {
 
         });
 
-        // Convert response into JSON
         let data = await response.json();
 
         if (!response.ok) {
             throw new Error("Request failed");
         }
 
-        // Show success message
         document.getElementById("responseMessage").textContent =
             "Form submitted successfully!";
 
-        // Display server response
         document.getElementById("jsonResponse").textContent =
             JSON.stringify(data, null, 2);
 
     }
     catch (error) {
 
-        // Show error message
         document.getElementById("responseMessage").textContent =
             "Something went wrong. Please try again.";
 
     }
 
-    // Enable button again
     submitButton.disabled = false;
     submitButton.textContent = "Submit";
 
