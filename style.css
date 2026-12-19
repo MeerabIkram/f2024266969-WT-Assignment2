@@ -1,0 +1,130 @@
+
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+/* Main container */
+.container {
+    width: 80%;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px gray;
+}
+
+/* Headings */
+h1 {
+    font-size: 18px;
+    color: #34495e;
+    margin-bottom: 8px;
+}
+
+h2 {
+    text-align: center;
+    color: #1d5d85;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+p {
+    text-align: center;
+    color: gray;
+    margin-bottom: 25px;
+}
+
+/* Form fields */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Labels */
+.form-group > label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+/* Radio buttons and checkboxes */
+input[type="radio"],
+input[type="checkbox"] {
+    margin: 8px;
+}
+
+/* Error messages */
+.error {
+    color: red;
+    font-size: 13px;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Invalid fields */
+.invalid {
+    border: 1px solid red;
+    background-color: #fff5f5;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    width: 50%;
+    padding: 12px;
+    background-color: #2676a8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Reset button */
+button[type="reset"] {
+    background-color: gray;
+}
+
+/* Button hover */
+button:hover {
+    opacity: 0.8;
+}
+
+/* JSON response */
+#responseMessage {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#jsonResponse {
+    background-color: #f1f5f9;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 5px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
